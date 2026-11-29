@@ -143,7 +143,7 @@ class DataStore:
 
 
 # ---------- 自测：直接 python src/data_store_v41.py ----------
-if __name__=="__&#8203;main__":
+if __name__=="__main__":
     import os
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ds = DataStore(os.path.join(root, "data", "db", "medical_archive.db"))
