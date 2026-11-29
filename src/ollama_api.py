@@ -15,7 +15,7 @@ class AIResponse:
     duration_seconds: float = 0.0
 
 class OllamaClient:
-    def __init__(self, base_url="http://localhost:11434", model_name="modelscope.cn/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:latest", timeout=300, max_retries=2):
+    def __init__(self, base_url="http://localhost:11434", model_name="qwen2.5:7b-instruct", max_retries=2):
         self.base_url = base_url.rstrip('/')
         self.model_name = model_name
         self.timeout = timeout
@@ -29,7 +29,7 @@ class OllamaClient:
                 if response.status == 200:
                     data = json.loads(response.read().decode('utf-8'))
                     models = [m['name'] for m in data.get('models', [])]
-                    model_exists = any("Qwen2.5" in m for m in models)
+                    model_exists = any("qwen2.5" in m.lower() for m in models)
                     if model_exists:
                         return True, "Ollama服务正常，模型已就绪"
                     else:
